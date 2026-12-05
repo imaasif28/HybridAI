@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "113943682234",
+    "project_id": "hybrid-ai-abd1c",
+    "storage_bucket": "hybrid-ai-abd1c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:113943682234:android:6c7f543f4b042922af3683",
+        "android_client_info": {
+          "package_name": "com.example.hybridai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-AQ7JUlrOr4EyWTft3doUm5ufYQCR8KM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
