@@ -1,22 +1,23 @@
-package com.example.hybridai.engine
+package com.example.hybridai.data
 
-import com.example.hybridai.domain.AssistantEngine
+import com.example.hybridai.domain.AiProvider
 import com.example.hybridai.domain.Availability
-import com.example.hybridai.domain.Source
+import com.example.hybridai.domain.OnDeviceModelManager
 import com.google.mlkit.genai.common.DownloadStatus
 import com.google.mlkit.genai.common.FeatureStatus
 import com.google.mlkit.genai.prompt.Generation
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.transform
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /** Gemini Nano through AICore. Inference must run while the app is in the foreground. */
 @Singleton
-class OnDeviceEngine @Inject constructor() : AssistantEngine {
-    override val source = Source.ON_DEVICE
+class OnDeviceProvider @Inject constructor() : AiProvider, OnDeviceModelManager {
     private val model by lazy { Generation.getClient() }
+
+    override suspend fun isAvailable(): Boolean = availability() == Availability.READY
 
     override suspend fun availability(): Availability = try {
         when (model.checkStatus()) {
@@ -30,7 +31,7 @@ class OnDeviceEngine @Inject constructor() : AssistantEngine {
     }
 
     /** Emits bytes downloaded so far; completes on success, throws on failure. */
-    fun download(): Flow<Long> = model.download().transform { status ->
+    override fun download(): Flow<Long> = model.download().transform { status ->
         when (status) {
             is DownloadStatus.DownloadProgress -> emit(status.totalBytesDownloaded)
             is DownloadStatus.DownloadFailed -> throw status.e
