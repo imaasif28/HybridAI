@@ -1,4 +1,0 @@
-com.example.hybridai.test.app-androidTest-0 /Users/aasif_malik/Downloads/Projects/HybridAI/app/build/generated/res/resValues/androidTest/debug
-com.example.hybridai.test.app-mergeDebugAndroidTestResources-1 /Users/aasif_malik/Downloads/Projects/HybridAI/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/merged.dir
-com.example.hybridai.test.app-mergeDebugAndroidTestResources-2 /Users/aasif_malik/Downloads/Projects/HybridAI/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/stripped.dir
-com.example.hybridai.test.app-debugAndroidTest-3 /Users/aasif_malik/Downloads/Projects/HybridAI/app/build/intermediates/merged_res/debugAndroidTest/mergeDebugAndroidTestResources
