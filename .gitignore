@@ -59,3 +59,4 @@ captures/
 # Heap dumps & macOS
 *.hprof
 .DS_Store
+/.idea/

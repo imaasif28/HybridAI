@@ -68,27 +68,28 @@ class AiRouter @Inject constructor(
         emit(AiEvent.Started(route, reason))
         log.record(route, reason, c.findings, blocked = false)
 
-        var failed = false
+        var failure: Throwable? = null
         provider.generate(prompt)
             .catch { e ->
                 if (e is CancellationException) throw e
-                failed = true
+                failure = e
             }
             .collect { emit(AiEvent.Chunk(it)) }
 
         // 3. Cloud failure: safe to retry locally (prompt is non-sensitive anyway).
-        if (failed && route == Route.CLOUD && canFallbackLocal) {
+        if (failure != null && route == Route.CLOUD && canFallbackLocal) {
             val why = "Cloud failed, fell back to on-device"
             emit(AiEvent.Started(Route.ON_DEVICE, why))
             log.record(Route.ON_DEVICE, why, c.findings, blocked = false)
             onDevice.provider.generate(prompt)
                 .catch { e ->
                     if (e is CancellationException) throw e
-                    emit(AiEvent.Failed(e.message ?: "On-device generation failed"))
+                    emit(AiEvent.Failed("${e::class.simpleName}: ${e.message ?: "On-device generation failed"}"))
                 }
                 .collect { emit(AiEvent.Chunk(it)) }
-        } else if (failed) {
-            emit(AiEvent.Failed("Generation failed"))
+        } else if (failure != null) {
+            val e = failure!!
+            emit(AiEvent.Failed("${e::class.simpleName}: ${e.message ?: "Generation failed"}"))
         }
     }
 

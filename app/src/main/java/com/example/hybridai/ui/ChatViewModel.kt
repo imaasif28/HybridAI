@@ -1,5 +1,6 @@
 package com.example.hybridai.ui
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.hybridai.domain.AiEvent
@@ -134,10 +135,13 @@ class ChatViewModel @Inject constructor(
                                     )
                                 }
                             )
-                            is AiEvent.Failed -> s.copy(
-                                error = ev.message,
-                                messages = s.messages.dropLastWhile { m -> !m.fromUser && m.text.isEmpty() },
-                            )
+                            is AiEvent.Failed -> {
+                                Log.e("HybridAI", "Generation failed: ${ev.message}")
+                                s.copy(
+                                    error = ev.message,
+                                    messages = s.messages.dropLastWhile { m -> !m.fromUser && m.text.isEmpty() },
+                                )
+                            }
                         }
                     }
                 }
