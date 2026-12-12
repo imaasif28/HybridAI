@@ -4,7 +4,12 @@
  
 A privacy-aware AI assistant for Android that routes every request between **on-device AI** (Gemini Nano via ML Kit GenAI) and **cloud AI** (Firebase AI Logic), and shows you exactly where each one went.
  
-<!-- TODO: demo GIF here (30s: sensitive prompt -> 🔒, general prompt -> ☁️, privacy log) -->
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/chat_screen.png" width="300" alt="HybridAI Chat Screen" />
+  <img src="docs/screenshots/privacy_log_screen.png" width="300" alt="HybridAI Chat Screen" />
+</p>
  
 ## Why
  
